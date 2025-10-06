@@ -46,14 +46,4 @@ describe('useHasPermission', () => {
     const { result } = renderHook(() => useHasPermission(forbiddenPermission));
     await waitFor(() => expect(result.current).toBe(false));
   });
-  // it.skip('throws an error when the permission query has an error', async () => {
-  //   vi.mocked(useQuery<Permission[]>).mockReturnValue({
-  //     data: undefined,
-  //     isLoading: false,
-  //     isError: true,
-  //     error: new Error('request failed'),
-  //     isSuccess: false,
-  //   } as ReturnType<typeof useQuery<Permission[]>>);
-  //   expect(() => useHasPermission(forbiddenPermission)).toThrowError();
-  // });
 });
