@@ -11,6 +11,7 @@ export default defineConfig({
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,
+      routeFileIgnorePattern: '.spec.ts*',
       routesDirectory: './src/pages',
     }),
     react(),

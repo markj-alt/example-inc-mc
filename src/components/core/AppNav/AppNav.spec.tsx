@@ -19,7 +19,6 @@ describe('AppNav', () => {
   });
   it('should always display Home', async () => {
     await fullAppRender(<AppNav />);
-    screen.logTestingPlaygroundURL();
     await screen.findByRole('link', { name: 'Home' });
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
