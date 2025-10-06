@@ -13,7 +13,7 @@ type NavItem = {
 const AppNav = () => {
   // TODO: Tie hidden directly to route static data without needing to specify permissions
   // in multiple places
-  const {location} = useRouterState();
+  const { location } = useRouterState();
   const navStructure: Array<NavItem> = [
     { label: 'Home', to: '/' },
     {
@@ -67,8 +67,7 @@ const AppNav = () => {
             component={to ? Link : undefined}
             to={to}
             label={label}
-            defaultOpened={opened && opened()}
-          >
+            defaultOpened={opened && opened()}>
             {children &&
               children
                 .filter(({ hidden }) => !hidden)

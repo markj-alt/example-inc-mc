@@ -6,7 +6,7 @@ export interface Permission {
 // TODO: replace placeholder with API call
 export async function getAllPermissions(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _userId: string
+  _userId: string,
 ): Promise<Permission[]> {
   return Promise.resolve([
     { resourceType: 'user', operation: 'view' },

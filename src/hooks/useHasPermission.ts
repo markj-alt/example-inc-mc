@@ -20,7 +20,7 @@ export function useHasPermission(permission: Permission): boolean {
     data.findIndex(
       (p) =>
         p.resourceType === permission.resourceType &&
-        p.operation === permission.operation
+        p.operation === permission.operation,
     ) !== -1
   );
 }

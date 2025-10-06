@@ -19,6 +19,7 @@ describe('AppNav', () => {
   });
   it('should always display Home', async () => {
     await fullAppRender(<AppNav />);
+    screen.logTestingPlaygroundURL();
     await screen.findByRole('link', { name: 'Home' });
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
@@ -39,7 +40,7 @@ describe('AppNav', () => {
     await screen.findByRole('link', { name: 'Users' });
     expect(screen.getByRole('link', { name: 'Users' })).toBeInTheDocument();
     expect(
-      await screen.queryByRole('link', { name: 'Roles' })
+      await screen.queryByRole('link', { name: 'Roles' }),
     ).not.toBeInTheDocument();
   });
 });

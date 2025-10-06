@@ -32,8 +32,7 @@ const FallbackRender = ({ error }: { error: Error }) => (
       title="Error"
       withBorder
       withCloseButton={false}
-      icon={<PiWarning />}
-    >
+      icon={<PiWarning />}>
       {error.message}
     </Notification>
   </Container>
@@ -53,8 +52,7 @@ const RootLayout = () => {
               breakpoint: 'sm',
               collapsed: { mobile: !opened },
             }}
-            padding="md"
-          >
+            padding="md">
             <AppShell.Header>
               <Group h="100%" px="md">
                 <Burger
@@ -94,7 +92,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       match.staticData.requiredPermissions?.forEach((requiredPermission) => {
         if (
           userPermissions.findIndex((userPermission) =>
-            comparePermissions(userPermission, requiredPermission)
+            comparePermissions(userPermission, requiredPermission),
           ) === -1
         ) {
           // User is missing a required permission from a matched route
@@ -103,7 +101,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
             to: '/',
           });
         }
-      })
+      }),
     );
   },
 });

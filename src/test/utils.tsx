@@ -42,7 +42,7 @@ const WithShallowRouter = ({ children }: { children: ReactNode }) => {
   const indexRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: '/',
-    component: () => (<>{ children }</>),
+    component: () => <>{children}</>,
   });
   const routeTree = rootRoute.addChildren([indexRoute]);
   const shallowRouter = createRouter({ routeTree });
@@ -66,25 +66,30 @@ const WithFullRouter = () => {
   );
 };
 
-const customRender = async (
-  ui: ReactElement,
-  options?: Omit<RenderOptions, 'wrapper'>
-) => {
+const customRender = async (ui: ReactElement, options: RenderOptions = {}) => {
+  const { wrapper, ...rest } = options;
   let component: ReturnType<typeof render>;
   await act(async () => {
-    component = render(ui, { wrapper: WithShallowRouter, ...options });
+    component = render(ui, { wrapper: wrapper || WithShallowRouter, ...rest });
   });
   return component!;
+};
+
+const shallowRender = async (
+  ui: ReactElement,
+  options?: Omit<RenderOptions, 'wrapper'>,
+) => {
+  return customRender(ui, { ...options, wrapper: WithShallowRouter });
 };
 
 const fullAppRender = async (
   ui: ReactElement,
   options: Omit<RenderOptions, 'wrapper'> & {
     initialRoute?: Parameters<typeof testingRouter.navigate>[0];
-  } = {}
+  } = {},
 ) => {
   const { initialRoute, ...rest } = options;
-  const component = await render(ui, {
+  const component = await customRender(ui, {
     wrapper: WithFullRouter,
     ...rest,
   });
@@ -96,4 +101,4 @@ const fullAppRender = async (
 
 // eslint-disable-next-line react-refresh/only-export-components
 export * from '@testing-library/react';
-export { fullAppRender, customRender as render };
+export { fullAppRender, shallowRender as render };

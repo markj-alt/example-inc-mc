@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/access/teams')({
   component: RouteComponent,
@@ -9,9 +9,9 @@ export const Route = createFileRoute('/access/teams')({
         operation: 'view',
       },
     ],
-  }
-})
+  },
+});
 
 function RouteComponent() {
-  return <h3>Teams Placeholder</h3>
+  return <h3>Teams Placeholder</h3>;
 }

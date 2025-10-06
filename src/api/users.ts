@@ -29,13 +29,13 @@ const delayedFetch = async (...params: Parameters<typeof fetch>) => {
   const delay = Number(import.meta.env.VITE_API_DELAY_MS);
   const errorRate = Number(import.meta.env.VITE_API_ERROR_RATE);
   if (delay > 0) {
-    await new Promise(res => setTimeout(res, Number(delay)))
+    await new Promise((res) => setTimeout(res, Number(delay)));
   }
   if (errorRate && Math.random() < errorRate) {
     throw new Error('simulated server error');
   }
   return fetch(...params);
-}
+};
 
 export const getUsers = async (): Promise<User[]> => {
   const users = await delayedFetch(`${API_ROOT}/users`);

@@ -40,13 +40,13 @@ const UserModal = ({ userId }: { userId: string }) => {
         previous?.map((user) =>
           String(user.id) === userId
             ? ({ ...user, ...updatedUser } as User)
-            : user
-        )
+            : user,
+        ),
       );
       context.client.setQueryData<User>(
         queryKey,
         (previousUser) =>
-          previousUser && ({ ...previousUser, ...updatedUser } as User)
+          previousUser && ({ ...previousUser, ...updatedUser } as User),
       );
       // Return a result with the snapshotted value
       return { previousUsers };
@@ -99,16 +99,14 @@ const UserModal = ({ userId }: { userId: string }) => {
       <Modal
         opened
         onClose={() => navigate({ to: '/access/users' })}
-        title={user ? user.name : <Skeleton>Typical Name</Skeleton>}
-      >
+        title={user ? user.name : <Skeleton>Typical Name</Skeleton>}>
         {mutationError && (
           <Notification
             color="red"
             title="Error"
             withBorder
             onClose={() => setMutationError(undefined)}
-            icon={<PiWarning />}
-          >
+            icon={<PiWarning />}>
             {mutationError.message}
           </Notification>
         )}
@@ -140,8 +138,7 @@ const UserModal = ({ userId }: { userId: string }) => {
                 type="submit"
                 disabled={
                   !user || patchUserMutation.isPending || !form.isDirty()
-                }
-              >
+                }>
                 Update User
               </Button>
             </Group>

@@ -57,8 +57,7 @@ const UsersTable = ({ users }: PropTypes) => {
         <Skeleton
           height={theme.fontSizes.sm}
           p={theme.spacing.xs}
-          role="progressbar"
-        >
+          role="progressbar">
           Typical Name
         </Skeleton>
       </Table.Td>
@@ -66,8 +65,7 @@ const UsersTable = ({ users }: PropTypes) => {
         <Skeleton
           height={theme.fontSizes.sm}
           p={theme.spacing.xs}
-          role="progressbar"
-        >
+          role="progressbar">
           username
         </Skeleton>
       </Table.Td>
@@ -75,8 +73,7 @@ const UsersTable = ({ users }: PropTypes) => {
         <Skeleton
           height={theme.fontSizes.sm}
           p={theme.spacing.xs}
-          role="progressbar"
-        >
+          role="progressbar">
           typical.name@email.com
         </Skeleton>
       </Table.Td>
@@ -89,8 +86,7 @@ const UsersTable = ({ users }: PropTypes) => {
         user.id === userToDelete?.id && deleteUserMutation.isPending
           ? '0.5'
           : '1'
-      }
-    >
+      }>
       <Table.Td>
         <Link to="/access/users/$userId" params={{ userId: String(user.id) }}>
           {user.name}
@@ -106,8 +102,7 @@ const UsersTable = ({ users }: PropTypes) => {
               color="red"
               aria-label="Delete User"
               disabled={deleteUserMutation.isPending}
-              onClick={() => onClickDelete(user)}
-            >
+              onClick={() => onClickDelete(user)}>
               <PiX />
             </ActionIcon>
           </Tooltip>
@@ -137,8 +132,7 @@ const UsersTable = ({ users }: PropTypes) => {
         opened={confirmDeleteOpened}
         onClose={closeConfirmDelete}
         centered
-        withCloseButton={false}
-      >
+        withCloseButton={false}>
         <Stack gap="sm">
           <Text>Are you sure you want to delete {userToDelete?.name}?</Text>
           <Group justify="flex-end">

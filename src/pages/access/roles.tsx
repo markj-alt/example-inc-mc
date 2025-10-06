@@ -9,7 +9,7 @@ export const Route = createFileRoute('/access/roles')({
         operation: 'view',
       },
     ],
-  }
+  },
 });
 
 function RouteComponent() {

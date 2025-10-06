@@ -22,8 +22,7 @@ export function Users() {
             title="Error"
             withBorder
             withCloseButton={false}
-            icon={<PiWarning />}
-          >
+            icon={<PiWarning />}>
             {error.message}
           </Notification>
         ) : (
