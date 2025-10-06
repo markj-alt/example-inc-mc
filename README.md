@@ -1,19 +1,17 @@
 # Getting Started
 
+## NPM scripts
+```shell
 ## Running locally
-```bash
-npm run dev # starts a dev server on port 5173
-```
+npm run dev                 # starts a dev server on port 5173
 
-## Running tests
-```bash
+## Testing
 npm run test                # Run all tests
 npm run test -- filePattern # Run matching tests
-```
 
-## Linting Code
-```bash
-npm run lint  # Runs all lint:* commands
+## Code Quality
+npm run lint                # Runs all lint:* commands
+npm run format              # Formats code with prettier
 ```
 
 ## Environment variables
