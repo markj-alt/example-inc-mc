@@ -54,6 +54,17 @@ export const getUser = async (userId: string): Promise<User> => {
   return user.json();
 };
 
+export const postUser = async (user: PartialDeep<User>) => {
+  const response = await delayedFetch(`${API_ROOT}/users`, {
+    method: 'POST',
+    body: JSON.stringify(user),
+  });
+  if (!response.ok) {
+    throw new Error('Error creating user');
+  }
+  return response.json();
+};
+
 export const patchUser = async (user: PartialDeep<User>) => {
   const response = await delayedFetch(`${API_ROOT}/users/${user.id}`, {
     method: 'PATCH',

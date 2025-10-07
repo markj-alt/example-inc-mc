@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Users } from './-users-page';
+import { UsersPage } from './-usersPage';
 
 export const Route = createFileRoute('/access/users/')({
-  component: Users,
+  component: UsersPage,
   staticData: {
     requiredPermissions: [
       {

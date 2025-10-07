@@ -89,3 +89,5 @@ Some next steps to improve on the baseline established here:
   - Introduce Playwright and establish a pattern to test critical path workflows at an E2E level
 - CICD config
   - All these tests are great. Let's actually check the results and keep failing code out of `main`
+- A nicer read-only details view. The disabled form is not a great experience.
+- Implement form validation - right now it accepts anything, both at a UI and API level

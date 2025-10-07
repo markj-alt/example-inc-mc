@@ -17,6 +17,7 @@ import { Route as AnalyticsAlertsRouteImport } from './pages/analytics/alerts'
 import { Route as AccessTeamsRouteImport } from './pages/access/teams'
 import { Route as AccessRolesRouteImport } from './pages/access/roles'
 import { Route as AccessUsersIndexRouteImport } from './pages/access/users/index'
+import { Route as AccessUsersAddRouteImport } from './pages/access/users/add'
 import { Route as AccessUsersUserIdRouteImport } from './pages/access/users/$userId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const AccessUsersIndexRoute = AccessUsersIndexRouteImport.update({
   path: '/access/users/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessUsersAddRoute = AccessUsersAddRouteImport.update({
+  id: '/access/users/add',
+  path: '/access/users/add',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccessUsersUserIdRoute = AccessUsersUserIdRouteImport.update({
   id: '/access/users/$userId',
   path: '/access/users/$userId',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/analytics/logs': typeof AnalyticsLogsRoute
   '/analytics/monitoring': typeof AnalyticsMonitoringRoute
   '/access/users/$userId': typeof AccessUsersUserIdRoute
+  '/access/users/add': typeof AccessUsersAddRoute
   '/access/users': typeof AccessUsersIndexRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/analytics/logs': typeof AnalyticsLogsRoute
   '/analytics/monitoring': typeof AnalyticsMonitoringRoute
   '/access/users/$userId': typeof AccessUsersUserIdRoute
+  '/access/users/add': typeof AccessUsersAddRoute
   '/access/users': typeof AccessUsersIndexRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/analytics/logs': typeof AnalyticsLogsRoute
   '/analytics/monitoring': typeof AnalyticsMonitoringRoute
   '/access/users/$userId': typeof AccessUsersUserIdRoute
+  '/access/users/add': typeof AccessUsersAddRoute
   '/access/users/': typeof AccessUsersIndexRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/analytics/logs'
     | '/analytics/monitoring'
     | '/access/users/$userId'
+    | '/access/users/add'
     | '/access/users'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/analytics/logs'
     | '/analytics/monitoring'
     | '/access/users/$userId'
+    | '/access/users/add'
     | '/access/users'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/analytics/logs'
     | '/analytics/monitoring'
     | '/access/users/$userId'
+    | '/access/users/add'
     | '/access/users/'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   AnalyticsLogsRoute: typeof AnalyticsLogsRoute
   AnalyticsMonitoringRoute: typeof AnalyticsMonitoringRoute
   AccessUsersUserIdRoute: typeof AccessUsersUserIdRoute
+  AccessUsersAddRoute: typeof AccessUsersAddRoute
   AccessUsersIndexRoute: typeof AccessUsersIndexRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccessUsersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/access/users/add': {
+      id: '/access/users/add'
+      path: '/access/users/add'
+      fullPath: '/access/users/add'
+      preLoaderRoute: typeof AccessUsersAddRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/access/users/$userId': {
       id: '/access/users/$userId'
       path: '/access/users/$userId'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalyticsLogsRoute: AnalyticsLogsRoute,
   AnalyticsMonitoringRoute: AnalyticsMonitoringRoute,
   AccessUsersUserIdRoute: AccessUsersUserIdRoute,
+  AccessUsersAddRoute: AccessUsersAddRoute,
   AccessUsersIndexRoute: AccessUsersIndexRoute,
 }
 export const routeTree = rootRouteImport
