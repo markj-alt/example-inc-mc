@@ -70,6 +70,12 @@ rely on the router to navigate to the route under test.
 
 Examples: `src/pages/access/users/-users-page.spec.tsx`
 
+# Permissions
+
+This project uses a basic permissions schema to assign users permitted operations on various resource types. The default mock permissions are defined in `src/api/permissions.ts`. These permissions allow users to view all placeholder routes, as well as simulate creating, updating and deleting users.
+
+To test alternate scenarios, just comment out or add new permissions to the mocked list.
+
 # Next steps
 
 Some next steps to improve on the baseline established here:
