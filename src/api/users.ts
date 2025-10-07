@@ -25,6 +25,7 @@ export type User = {
   };
 };
 
+// Test util to simulate server delay and/or intermittent server errors
 const delayedFetch = async (...params: Parameters<typeof fetch>) => {
   const delay = Number(import.meta.env.VITE_API_DELAY_MS);
   const errorRate = Number(import.meta.env.VITE_API_ERROR_RATE);
@@ -71,5 +72,5 @@ export const deleteUser = async (userId: string) => {
   if (!response.ok) {
     throw new Error('Error deleting user');
   }
-  return response.json();
+  return null;
 };

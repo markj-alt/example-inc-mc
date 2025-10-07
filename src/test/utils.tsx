@@ -1,5 +1,10 @@
 import { type ReactElement, type ReactNode } from 'react';
-import { act, render, type RenderOptions } from '@testing-library/react';
+import {
+  act,
+  render,
+  waitFor,
+  type RenderOptions,
+} from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   createRootRoute,
@@ -93,6 +98,8 @@ const fullAppRender = async (
     wrapper: WithFullRouter,
     ...rest,
   });
+  // Wait for any unsettled queries before navigating
+  await waitFor(() => queryClient.isFetching() === 0, { timeout: 500 });
   if (initialRoute) {
     await act(() => testingRouter.navigate(initialRoute));
   }
