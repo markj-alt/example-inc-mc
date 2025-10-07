@@ -1,10 +1,5 @@
 import { type ReactElement, type ReactNode } from 'react';
-import {
-  act,
-  render,
-  waitFor,
-  type RenderOptions,
-} from '@testing-library/react';
+import { act, render, type RenderOptions } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   createRootRoute,
@@ -32,12 +27,22 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-const queryClient = new QueryClient();
+export const testQueryClient = new QueryClient();
 const testingRouter = createRouter({
   defaultPendingMinMs: 0,
   routeTree,
   context: { requiredPermissions: [], userPermissions: [] },
 });
+
+export const waitForMutations = async () =>
+  await new Promise<void>((res) =>
+    setInterval(() => testQueryClient.isMutating() === 0 && res(), 10),
+  );
+
+export const waitForFetches = async () =>
+  await new Promise<void>((res) =>
+    setInterval(() => testQueryClient.isFetching() === 0 && res(), 10),
+  );
 
 // eslint-disable-next-line react-refresh/only-export-components
 const WithShallowRouter = ({ children }: { children: ReactNode }) => {
@@ -52,7 +57,7 @@ const WithShallowRouter = ({ children }: { children: ReactNode }) => {
   const routeTree = rootRoute.addChildren([indexRoute]);
   const shallowRouter = createRouter({ routeTree });
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={testQueryClient}>
       <MantineProvider>
         <RouterProvider router={shallowRouter} />
       </MantineProvider>
@@ -63,7 +68,7 @@ const WithShallowRouter = ({ children }: { children: ReactNode }) => {
 // eslint-disable-next-line react-refresh/only-export-components
 const WithFullRouter = () => {
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={testQueryClient}>
       <MantineProvider>
         <RouterWithContextProvider router={testingRouter} />
       </MantineProvider>
@@ -99,7 +104,7 @@ const fullAppRender = async (
     ...rest,
   });
   // Wait for any unsettled queries before navigating
-  await waitFor(() => queryClient.isFetching() === 0, { timeout: 500 });
+  await waitForFetches();
   if (initialRoute) {
     await act(() => testingRouter.navigate(initialRoute));
   }

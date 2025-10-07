@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from 'test/utils';
+import { render, screen, waitForMutations, within } from 'test/utils';
 import UsersTable from './UsersTable';
 import userEvent from '@testing-library/user-event';
 import nock from 'nock';
@@ -92,7 +92,7 @@ describe('UsersTable', () => {
       name: /delete user/i,
     });
     await userEvent.click(confirmBtn); // Click confirm delete button
-    await waitFor(() => new Promise((res) => setTimeout(res, 100)));
+    await waitForMutations();
     scope.done(); // Nock will fail the test if DELETE /users/1 hasn't been called
   });
 });
